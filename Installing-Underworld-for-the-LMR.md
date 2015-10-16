@@ -32,7 +32,7 @@ echo "PETSC_DIR=/home/litho/Programs/petsc-3.5.4" >> ~/.bashrc
 2. Open a terminal and type:
 ```
 hg clone -r 255efa3 https://bitbucket.org/underworldproject/underworld2
-cd /home/litho/Programs/underworld2
+cd /home/litho/Programs/underworld2/libUnderworld
 ./configure.py --petsc-dir=$PETSC_DIR --with-debugging=0
 ./scons.py
 
