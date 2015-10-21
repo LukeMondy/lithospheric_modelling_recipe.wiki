@@ -7,6 +7,16 @@ sudo apt-get install g++ gfortran mercurial libxml2-dev python-lxml python-h5py 
 sudo apt-get install libcairo2-dev libx11-dev libsdl1.2-dev freeglut3-dev libosmesa6-dev
 ```
 
+## Mac OSX
+You should use something like brew or fink to install mpich or openmpi; hdf5; libxml; cmake; and any of the visualisation libraries (like libcairo).
+
+### Note for Max OSX El Capitaino users!
+You should use the default Apple c compilers (aka, clang), and **not** gcc 5.1 or 5.2. For some reason it seems to cause misaligned_stack exceptions when Underworld is running. This means you should probably compile openmpi/mpich with them too, and all the following steps.
+
+A good guide is here: http://www.underworldcode.org/posts/MacOS-Installation/ - EXCEPT you should also install either openmpi or mpich too.
+
+
+# Installing PETSc
 Now we need PETSC. Go to http://ftp.mcs.anl.gov/pub/petsc/release-snapshots/petsc-3.5.4.tar.gz to download this file. Unzip the folder, normally called petsc-3.5.4, and rename it to be petsc-3.5.4-src. The instructions below will use an example file structure. Open the terminal and type:
 
 ```
