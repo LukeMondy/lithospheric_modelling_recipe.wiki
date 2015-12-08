@@ -9,7 +9,8 @@ To get around this problem, you can add this param to the weights struct in lmrN
 `<param name="allowSplittingInBoundaryInterfaceCells"> True </param>`
 
 In context:
-`<!-- === Solver details ============================= -->
+```
+<!-- === Solver details ============================= -->
  <struct name="weights" mergeType="replace">
    <!-- === Most modified ============== -->
    <param name="maxDeletions"> 0 </param>
@@ -27,7 +28,8 @@ In context:
    <param name="MaterialPointsSwarm"> materialSwarm </param>
    <param name="splitInInterfaceCells"> False </param>
    <param name="allowSplittingInBoundaryInterfaceCells"> True </param>
-</struct>`
+</struct>
+```
 
 ## Effect
 Here is an example of the difference in a 2D model:
