@@ -1,9 +1,12 @@
 If you are running a model with compression, sometimes you can come across a problem where Underworld will crash with an error about under resolved cells. 
 
 You can try adding more particles per cell (see the top of lmrNumerics.xml), which can sometimes help. However, if you are running a compression model, typically something more low-level is happening.
-<fill in with details here>
+
+ADD COMPLEX EXPLAINATION.
 
 ## Solution
+**NOTE: You NEED [this version of Underworld](https://github.com/OlympusMonds/EarthByte_Underworld) for this to work**
+
 To get around this problem, you can add this param to the weights struct in lmrNumerics.xml:
 
 `<param name="allowSplittingInBoundaryInterfaceCells"> True </param>`
@@ -34,3 +37,5 @@ In context:
 ## Effect
 Here is an example of the difference in a 2D model:
 ![](https://raw.githubusercontent.com/wiki/OlympusMonds/lithospheric_modelling_recipe/particle_splits.0009.png)
+
+You can see that when particle splitting in interface boundary cells is turned off, we get an odd arrangement of particles. The particles are still dense enough for the model to continue running in 2D, but in 3D the model will typically fail due to unresolved cells.
