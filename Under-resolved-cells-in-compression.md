@@ -33,3 +33,4 @@ In context:
 
 ## Effect
 Here is an example of the difference in a 2D model:
+![](https://raw.githubusercontent.com/wiki/OlympusMonds/lithospheric_modelling_recipe/particle_splits.0009.png)
