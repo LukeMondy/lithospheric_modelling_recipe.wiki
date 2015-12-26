@@ -1,4 +1,21 @@
-# Prepare your computer(!)
+# Using Docker
+This is the easiest way to get Underworld working for the LMR. 
+
+Docker is essentially a prebuilt virtual machine (kinda) that has everything installed and ready to go.
+
+You need to install Docker on your computer first: https://docs.docker.com/mac/
+On Linux, there is essentially no performance cost, while on Mac and Windows, Underworld will run around ~10% slower (which is really no big deal).
+
+Once you have Docker installed, get the EarthByteUnderworld image by typing in a command line:
+```
+docker pull olympusmonds/earthbyte_underworld
+```
+(Note: if you get an error like: ```Cannot connect to the Docker daemon. Is the docker daemon running on this host``` try running the above command with ```sudo``` in front of it.
+
+
+
+# Not using Docker
+This is far more involved, and should only be attempted if you're really keen, or installing on a super computer.
 ## Debian 6 or 7 (should be OK for Ubuntu or Mint too)
 Open a terminal and type:
 
