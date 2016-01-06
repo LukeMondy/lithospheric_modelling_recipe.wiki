@@ -3,6 +3,7 @@ This is the easiest way to get Underworld working for the LMR.
 
 Docker is essentially a prebuilt virtual machine (kinda) that has everything installed and ready to go.
 
+## Installation
 You need to install Docker on your computer first: https://docs.docker.com/mac/
 On Linux, there is essentially no performance cost, while on Mac and Windows, Underworld will run around ~10% slower (which is really no big deal).
 
@@ -10,8 +11,19 @@ Once you have Docker installed, get the EarthByteUnderworld image by typing in a
 ```
 docker pull olympusmonds/earthbyte_underworld
 ```
-(Note: if you get an error like: ```Cannot connect to the Docker daemon. Is the docker daemon running on this host``` try running the above command with ```sudo``` in front of it.
+(Note: if you get an error like: ```Cannot connect to the Docker daemon. Is the docker daemon running on this host``` try running the above command with ```sudo``` in front of it.)
 
+Once it has finished downloading, you can then run a command:
+```
+docker run -it -v $(pwd):/models/your_files olympusmonds/earthbyte_underworld /bin/bash
+```
+(again, if it doesn't work, try putting ```sudo``` in front of it.)
+
+Once you have run that command, you will now be in the docker environment, and ready to run Underworld. If you type ```ls```, you will see that there is a fresh copy of the Lithospheric Modelling Recipe there, and also a folder called "your_files". The "your_files" directory is the link back to your computer - any files you put there can be seen by both your computer and the docker container. When you run the ```docker run``` command, the ```$(pwd)``` bit tells docker to link the current folder your terminal is in to the "your_files" directory.
+
+Once you have done all you need to do, you can just type ```exit``` into the docker window, and it will stop and go back to normal.
+
+## Using docker to run the Lithospheric Modelling Recipe
 
 
 # Not using Docker
