@@ -24,6 +24,71 @@ Once you have run that command, you will now be in the docker environment, and r
 Once you have done all you need to do, you can just type ```exit``` into the docker window, and it will stop and go back to normal.
 
 ## Using docker to run the Lithospheric Modelling Recipe
+After running the ```docker run``` command, you can get started with the Lithospheric Modelling Recipe by:
+
+1. List the directories within the image:
+    ```
+    ls
+    ```
+
+    Should print:
+    ```
+    lithospheric_modelling_recipe  your_files
+    ```
+
+2. Move into the directory your_files and make a folder to store Underworld input/output files and a copy of the LMR
+    ```
+    cd your_files/
+    ```
+
+    Run list to check what's in the directory:
+    ```
+    ls
+    ```
+    This should list the files and folders that are in the folder (the path) that gave when you ran the ```docker run -it``` command.
+
+    Make a folder to save Docker stuff in so it doesn't clutter up your home directory/file system
+    ```
+    mkdir your_files/Docker
+    ```
+
+    Change directory (cd) to the Docker folder you have made to save LMR input/output files in
+    ```
+    cd your_files/Docker
+    ```
+
+3. Copy (cp) across the lithopheric_modelling_recipe into docker folder
+    ```
+    cp -r ../../lithospheric_modelling_recipe ./
+    ```
+
+    Move into the folder that holds the LMR so that you can edit input files and run a model
+    ```
+    cd lithospheric_modelling_recipe/
+    ```
+
+4. Use a text editor to edit the file lmrStart.xml 
+    You need to change the path of the Underworld binary to the address given here (you can also change the number of CPUs number if desired):
+    ```xml
+<Underworld_Execution>
+    <Underworld_binary> /EarthByte_Underworld/build/bin/Underworld </Underworld_binary> <!-- Replace with your own path to UW -->
+    <CPUs> 4 </CPUs>
+    <supercomputer_mpi_format> false </supercomputer_mpi_format>
+</Underworld_Execution>
+    ```
+
+    Now you are ready to run the lmr
+
+5. Run the following command to start the LMR equilibration phase
+    ```
+    python lmrRunModel.py 
+    ```
+
+    See the Underworld wiki and documentation for more instructions on where to from here!
+
+
+    ### Note on file size: Docker program is around 500 MB and Underworld LMR virtual machine is ~300 MB. 
+    Underworld outputs can be more than 10 GBs in size so keep an eye on your available storage! 
 
 
 # Not using Docker
