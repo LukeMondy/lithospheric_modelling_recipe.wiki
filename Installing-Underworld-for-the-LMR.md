@@ -133,24 +133,22 @@ echo "PETSC_DIR=/home/litho/Programs/petsc-3.5.4" >> ~/.bashrc
 
 1. Go to the folder you want to install Underworld into
 
-2. Open a terminal and type:
+2. Open a **NEW** terminal and type:
 ```
-hg clone -r 255efa3 https://bitbucket.org/underworldproject/underworld2
-cd /home/litho/Programs/underworld2/libUnderworld
-./configure.py --petsc-dir=$PETSC_DIR --with-debugging=0
+git clone https://github.com/OlympusMonds/EarthByte_Underworld.git
+cd EarthByte_Underworld
+./configure.py --with-debugging=0
 ./scons.py
 
-hg clone https://bitbucket.org/lmondy/earthbyte_additions
+export UW_DIR=$PWD/build
 cd earthbyte_additions/
-UW_DIR=$PWD/../build ./configure.py --petsc-dir=$PETSC_DIR --with-debugging=0
-UW_DIR=$PWD/../build ./scons.py
-
+./configure.py --with-debugging=0
+./scons.py
 cd ..
 
-hg clone https://bitbucket.org/underworldproject/lecode_tools
 cd lecode_tools/
-UW_DIR=$PWD/../build ./configure.py --petsc-dir=$PETSC_DIR --with-debugging=0
-UW_DIR=$PWD/../build ./scons.py
+./configure.py --with-debugging=0
+./scons.py
 ```
 
 # Should be good to go!
