@@ -9,11 +9,16 @@ Typically we put the source code of shared programs in the `/group/groupname/sof
 
 2. Import the software modules:
     ```
-    module swap PrgEnv-cray PrgEnv-intel
-    module load cray-mpich cray-petsc cray-hdf5 libxml2 python 
+    module unload PrgEnv-cray 
+    module load PrgEnv-intel
+    module load cray-petsc
+    module load cray-hdf5-parallel
     ```
 
 3. Configure Underworld:
+    ```
+    ./configure.py --cc=icc --cxx=icpc --mpi-dir=${MPICH_DIR} --petsc-dir=${PETSC_DIR} --petsc-library=craypetsc_intel_real --with-solvers=0
+    ```
     ```
     ./configure.py --cc=cc --cxx=CC --with-warnings=0 --libxml2-dir=${IBS_LIBXML2_HOME} --mpi-dir=${MPICH_DIR} --hdf5-dir=${HDF5_DIR} --petsc-dir=${PETSC_DIR} --numpy-dir=${IBS_NUMPY_HOME}/lib/python2.6/site-packages/numpy/core --with-spherical=0 --with-viscoelastic=0 --with-glucifer=0 --with-geothermal=0 --with-viewer=0 --optimisation-flag=-O2 --with-debugging=0 --lib-type=shared
     ```
