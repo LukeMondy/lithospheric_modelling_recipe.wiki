@@ -4,7 +4,8 @@ This is the easiest way to get Underworld working for the LMR.
 Docker is essentially a prebuilt virtual machine (kinda) that has everything installed and ready to go.
 
 ## Installation
-You need to install Docker on your computer first: https://docs.docker.com/mac/
+You need to install Docker on your computer first: https://docs.docker.com/
+Or have a look at the top of this site: get.docker.com
 On Linux, there is essentially no performance cost, while on Mac and Windows, Underworld will run around ~10% slower (which is really no big deal).
 
 Once you have Docker installed, get the EarthByteUnderworld image by typing in a command line:
